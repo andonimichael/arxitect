@@ -51,21 +51,24 @@ Grep if the environment supports tool restrictions on agent spawning.
 
 #### Object Oriented Design Reviewer
 
-Named agent: `subagent_type: "oo-design-reviewer"`
+Named agent: `subagent_type: "oo-design-reviewer"` (also known as
+`arxitect:oo-design-reviewer`)
 Fallback prompt: Give the agent the absolute path to
 `../oo-design-review/agent-prompt.md` (relative to this skill's directory) and tell it
 to read that file.
 
 #### Clean Architecture Reviewer
 
-Named agent: `subagent_type: "clean-architecture-reviewer"`
+Named agent: `subagent_type: "clean-architecture-reviewer"` (also known as
+`arxitect:clean-architecture-reviewer`)
 Fallback prompt: Give the agent the absolute path to
 `../clean-architecture-review/agent-prompt.md` (relative to this skill's directory) and tell it
 to read that file.
 
 #### API Design Reviewer
 
-Named agent: `subagent_type: "api-design-reviewer"`
+Named agent: `subagent_type: "api-design-reviewer"` (also known as
+`arxitect:api-design-reviewer`)
 Fallback prompt: Give the agent the absolute path to
 `../api-design-review/agent-prompt.md` (relative to this skill's directory) and tell it
 to read that file.
