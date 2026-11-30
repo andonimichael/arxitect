@@ -8,6 +8,7 @@ set -euo pipefail
 
 TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${TESTS_DIR}/.." && pwd)"
+PLUGIN_ROOT="${PROJECT_ROOT}/plugins/arxitect"
 
 PASS_COUNT=0
 FAIL_COUNT=0
@@ -223,7 +224,7 @@ run_claude() {
   local output_file
   output_file=$(mktemp)
 
-  local -a cmd=(claude -p "$prompt" --plugin-dir "$PROJECT_ROOT" --model haiku)
+  local -a cmd=(claude -p "$prompt" --plugin-dir "$PLUGIN_ROOT" --model haiku)
   if [[ -n "$allowed_tools" ]]; then
     cmd+=(--allowed-tools "$allowed_tools")
   fi
@@ -249,7 +250,7 @@ run_claude_json() {
   local max_turns="${4:-3}"
 
   timeout "$timeout_secs" claude -p "$prompt" \
-    --plugin-dir "$PROJECT_ROOT" \
+    --plugin-dir "$PLUGIN_ROOT" \
     --model haiku \
     --max-turns "$max_turns" \
     --output-format stream-json \

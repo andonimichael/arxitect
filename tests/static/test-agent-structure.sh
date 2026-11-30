@@ -6,7 +6,7 @@
 set -euo pipefail
 . "$(dirname "$0")/../test-helpers.sh"
 
-AGENTS_DIR="${PROJECT_ROOT}/agents"
+AGENTS_DIR="${PLUGIN_ROOT}/agents"
 
 begin_suite "Agent Structure"
 

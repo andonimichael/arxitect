@@ -2,7 +2,7 @@
     "hooks": {
         "sessionStart": [
             {
-                "command": "./hooks/session-start"
+                "command": "./plugins/arxitect/hooks/session-start"
             }
         ]
     }

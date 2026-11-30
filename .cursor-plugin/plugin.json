@@ -21,7 +21,7 @@
         "clean-architecture",
         "api-design"
     ],
-    "skills": "./skills/",
-    "agents": "./agents/",
-    "hooks": "./hooks/hooks-cursor.json"
+    "skills": "./plugins/arxitect/skills/",
+    "agents": "./plugins/arxitect/agents/",
+    "hooks": "./plugins/arxitect/hooks/hooks-cursor.json"
 }

@@ -4,7 +4,7 @@
 set -euo pipefail
 . "$(dirname "$0")/../test-helpers.sh"
 
-SKILLS_DIR="${PROJECT_ROOT}/skills"
+SKILLS_DIR="${PLUGIN_ROOT}/skills"
 
 # ── Reviewer skills define finding ID prefixes ───────────────────────────────
 
