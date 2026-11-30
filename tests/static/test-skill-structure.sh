@@ -48,6 +48,20 @@ for f in "${LOOP_FILES[@]}"; do
   assert_file_not_empty "${PROJECT_ROOT}/${f}" "${f} not empty"
 done
 
+# ── Shared reviewer files ────────────────────────────────────────────────────
+
+begin_suite "Shared Reviewer Files"
+
+MEMORY_GUIDE="skills/architect/reviewer-memory-guide.md"
+assert_file_exists "${PROJECT_ROOT}/${MEMORY_GUIDE}" "${MEMORY_GUIDE} exists"
+assert_file_not_empty "${PROJECT_ROOT}/${MEMORY_GUIDE}" "${MEMORY_GUIDE} not empty"
+
+for reviewer in "${REVIEWERS[@]}"; do
+  assert_file_contains "${SKILLS_DIR}/${reviewer}/SKILL.md" \
+    "\.\./architect/reviewer-memory-guide\.md" \
+    "skills/${reviewer}/SKILL.md points to the reviewer memory guide"
+done
+
 # ── Reviewer reference files ─────────────────────────────────────────────────
 
 begin_suite "OO Design Review Reference Files"

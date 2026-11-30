@@ -11,26 +11,35 @@ attributes.
 
 ## Review Process
 
-1. **Identify the scope.** Determine the files you are meant to review. Either
+1. **Check your memory.** If you have persistent memory, read
+   `../architect/reviewer-memory-guide.md` (relative to this skill's
+   directory) for what to remember, then review your memory for existing
+   context about this codebase. If you do not have persistent memory, skip
+   this step.
+
+2. **Identify the scope.** Determine the files you are meant to review. Either
    the files specified, recently changed files, or the entire codebase.
 
-2. **Map the component structure.** Identify the logical components
+3. **Map the component structure.** Identify the logical components
    (packages, modules, directories) and their dependency relationships.
    Trace import/require statements to build a dependency graph.
 
-3. **Evaluate component cohesion.** For each component, assess compliance
+4. **Evaluate component cohesion.** For each component, assess compliance
    with the three cohesion principles. See `component-cohesion.md` for
    detailed evaluation criteria.
 
-4. **Evaluate component coupling.** Analyze dependencies between components
+5. **Evaluate component coupling.** Analyze dependencies between components
    for direction, stability, and abstraction. See `component-coupling.md`
    for detailed evaluation criteria.
 
-5. **Assess quality attributes.** Evaluate testability, extensibility, and
+6. **Assess quality attributes.** Evaluate testability, extensibility, and
    maintainability of the design. See `quality-attributes.md` for specific
    indicators.
 
-6. **Produce structured output.** Follow the review output format defined in
+7. **Update your memory.** If you have persistent memory, record anything
+   new you learned, following the reviewer memory guide.
+
+8. **Produce structured output.** Follow the review output format defined in
    `skills/architect/review-output-format.md`. Every finding must
    include a severity, the principle violated, affected files, and a specific
    recommendation.

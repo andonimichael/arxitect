@@ -2,6 +2,7 @@
 name: architect
 description: Orchestrates an architecture-enforced implementation feedback loop. Implements code, then runs Object Oriented Design, Clean Architecture, and API Design reviews, iterating until all reviewers approve or the safety valve triggers. Use when implementing large coding tasks that require system design.
 model: inherit
+memory: local
 skills:
   - architect
   - oo-design-review

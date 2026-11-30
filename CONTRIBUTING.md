@@ -141,8 +141,8 @@ skills:
 - `tools` restricts reviewers to read-only access.
 - `permissionMode: dontAsk` avoids permission prompts for read-only tools.
 - `memory: local` gives reviewers persistent memory about the codebase
-  (gitignored). See `agents/reviewer-memory-guide.md` for what reviewers
-  should remember.
+  (gitignored). See `skills/architect/reviewer-memory-guide.md` for what
+  reviewers should remember.
 
 Agent instructions should be straightforward and mostly delegate to their
 corresponding skills.

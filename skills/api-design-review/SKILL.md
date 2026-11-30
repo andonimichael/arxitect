@@ -11,24 +11,33 @@ definitions — for usability, clarity, and self-documentation.
 
 ## Review Process
 
-1. **Identify the scope.** Determine the files you are meant to review. Either
+1. **Check your memory.** If you have persistent memory, read
+   `../architect/reviewer-memory-guide.md` (relative to this skill's
+   directory) for what to remember, then review your memory for existing
+   context about this codebase. If you do not have persistent memory, skip
+   this step.
+
+2. **Identify the scope.** Determine the files you are meant to review. Either
    the files specified, recently changed files, or the entire codebase.
 
-2. **Catalog public interfaces.** Identify all public-facing surfaces: class
+3. **Catalog public interfaces.** Identify all public-facing surfaces: class
    methods, exported functions, REST endpoints, type definitions, and
    configuration interfaces. Do not review internal or private utilities.
 
-3. **Evaluate naming.** Check all names (classes, methods, parameters,
+4. **Evaluate naming.** Check all names (classes, methods, parameters,
    endpoints) against the naming conventions in `naming-conventions.md`.
 
-4. **Evaluate method and parameter design.** Assess method signatures for
+5. **Evaluate method and parameter design.** Assess method signatures for
    clarity, parameter count, type safety, and self-documentation. See
    `method-and-parameter-design.md`.
 
-5. **Evaluate REST endpoints** (if applicable). Check endpoint design against
+6. **Evaluate REST endpoints** (if applicable). Check endpoint design against
    the REST best practices in `rest-endpoint-design.md`.
 
-6. **Produce structured output.** Follow the review output format defined in
+7. **Update your memory.** If you have persistent memory, record anything
+   new you learned, following the reviewer memory guide.
+
+8. **Produce structured output.** Follow the review output format defined in
    `skills/architect/review-output-format.md`. Every finding must
    include a severity, the principle violated, affected files, and a specific
    recommendation.

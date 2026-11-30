@@ -11,29 +11,38 @@ patterns.
 
 ## Review Process
 
-1. **Identify the scope.** Determine the files you are meant to review. Either
+1. **Check your memory.** If you have persistent memory, read
+   `../architect/reviewer-memory-guide.md` (relative to this skill's
+   directory) for what to remember, then review your memory for existing
+   context about this codebase. If you do not have persistent memory, skip
+   this step.
+
+2. **Identify the scope.** Determine the files you are meant to review. Either
    the files specified, recently changed files, or the entire codebase.
 
-2. **Evaluate SOLID principles.** For each file, check compliance with all five
+3. **Evaluate SOLID principles.** For each file, check compliance with all five
    SOLID principles. See `solid-principles.md` in this skill directory for
    detailed evaluation criteria and violation indicators.
 
-3. **Check for DRY violations.** Look for duplicated logic, repeated
+4. **Check for DRY violations.** Look for duplicated logic, repeated
    conditionals, and copy-pasted structures. See `dry-principle.md` for
    guidance on distinguishing true duplication from accidental similarity.
 
-4. **Evaluate composition and inheritance usage.** Check that inheritance
+5. **Evaluate composition and inheritance usage.** Check that inheritance
    models true "is-a" relationships and passes the Liskov Substitution test.
    Flag inheritance used solely for code reuse, deep hierarchies, and
    refused bequests. See `composition-and-inheritance.md` for the decision
    framework and common misapplications.
 
-5. **Assess design pattern applicability.** Identify places where a Gang of
+6. **Assess design pattern applicability.** Identify places where a Gang of
    Four pattern would reduce complexity or improve extensibility. Also flag
    misapplied patterns that add unnecessary abstraction. See
    `design-patterns.md` for the pattern catalog and applicability heuristics.
 
-6. **Produce structured output.** Follow the review output format defined in
+7. **Update your memory.** If you have persistent memory, record anything
+   new you learned, following the reviewer memory guide.
+
+8. **Produce structured output.** Follow the review output format defined in
    `skills/architect/review-output-format.md`. Every finding must
    include a severity, the principle violated, affected files, and a specific
    recommendation.
