@@ -45,6 +45,7 @@ while [[ $# -gt 0 ]]; do
       echo "  test-architecture-review.sh    Architecture review skill"
       echo "  test-reviewers.sh              Individual reviewer skills"
       echo "  test-using-arxitect.sh         Bootstrap skill"
+      echo "  test-path-resolution.sh        Supporting files resolve when installed"
       exit 0
       ;;
     *) echo "Unknown option: $1"; exit 1 ;;
@@ -58,6 +59,7 @@ tests=(
   "test-architect.sh"
   "test-architecture-review.sh"
   "test-reviewers.sh"
+  "test-path-resolution.sh"
 )
 
 if [[ -n "$SPECIFIC_TEST" ]]; then

@@ -52,20 +52,23 @@ Grep if the environment supports tool restrictions on agent spawning.
 #### Object Oriented Design Reviewer
 
 Named agent: `subagent_type: "oo-design-reviewer"`
-Fallback prompt: Tell the agent to read
-`skills/oo-design-review/agent-prompt.md`.
+Fallback prompt: Give the agent the absolute path to
+`../oo-design-review/agent-prompt.md` (relative to this skill's directory) and tell it
+to read that file.
 
 #### Clean Architecture Reviewer
 
 Named agent: `subagent_type: "clean-architecture-reviewer"`
-Fallback prompt: Tell the agent to read
-`skills/clean-architecture-review/agent-prompt.md`.
+Fallback prompt: Give the agent the absolute path to
+`../clean-architecture-review/agent-prompt.md` (relative to this skill's directory) and tell it
+to read that file.
 
 #### API Design Reviewer
 
 Named agent: `subagent_type: "api-design-reviewer"`
-Fallback prompt: Tell the agent to read
-`skills/api-design-review/agent-prompt.md`.
+Fallback prompt: Give the agent the absolute path to
+`../api-design-review/agent-prompt.md` (relative to this skill's directory) and tell it
+to read that file.
 
 ### Step 3: Present Combined Report
 
@@ -110,8 +113,8 @@ reviewers or compound across domains.]
 - **arxitect:clean-architecture-review** — Clean architecture reviewer
 - **arxitect:api-design-review** — API design reviewer
 
-**Orchestration files (read by this skill):**
-- `skills/architect/review-output-format.md` — Structured output
+**Orchestration files (relative to this skill's directory):**
+- `../architect/review-output-format.md` — Structured output
   format all reviewers must follow
 
 **Alternative workflow:**

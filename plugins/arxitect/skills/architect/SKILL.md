@@ -22,11 +22,11 @@ Follow these steps exactly. Do not skip or combine steps.
 
 ### Step 1: Prepare Context
 
-Read these orchestration files (not the reviewer reference material — each
-reviewer reads its own):
+Read these orchestration files in this skill's directory (not the reviewer
+reference material because each reviewer reads its own):
 
-- `skills/architect/review-output-format.md`
-- `skills/architect/approval-criteria.md`
+- `review-output-format.md`
+- `approval-criteria.md`
 
 ### Step 2: Implement
 
@@ -44,8 +44,9 @@ If superpowers is available, use its planning and execution workflow:
 1. Use the superpowers planning skill to break the task into discrete,
    verifiable steps
 2. Use the superpowers execution skill to implement each step
-3. Tell the implementer to read
-   `skills/architect/implementer-prompt.md` for design guidelines
+3. Give the implementer the absolute path to `implementer-prompt.md` in
+   this skill's directory and tell it to read that file for design
+   guidelines
 4. Provide the user's task description and any review feedback from prior
    iterations
 
@@ -59,8 +60,9 @@ If it is available:
    as a regular chat message — **do not use `EnterPlanMode`**. Format it with
    markdown headings: Overview, Changes, Testing, and Verification steps.
 2. Fork a Code Implementer agent with full tool access (Read, Write, Edit, Bash,
-   Glob, Grep). Tell it to read `skills/architect/implementer-prompt.md` for its
-   guidelines, then provide:
+   Glob, Grep). Give it the absolute path to `implementer-prompt.md` in this
+   skill's directory and tell it to read that file for its guidelines, then
+   provide:
    - The user's task description
    - The plan produced above
    - Any review feedback from prior iterations
@@ -70,7 +72,7 @@ If it is available:
 If neither superpowers nor native plan + agent tools are available,
 implement the changes directly:
 
-1. Read `skills/architect/implementer-prompt.md` for design
+1. Read `implementer-prompt.md` in this skill's directory for design
    guidelines
 2. Design the component structure before writing code
 3. Implement the changes yourself using available file tools
@@ -162,12 +164,12 @@ Present the final summary to the user:
   skills for structured implementation. Detected by the presence of
   `superpowers:` prefixed skills.
 
-**Orchestration files (read by this skill):**
-- `skills/architect/implementer-prompt.md` — Guidelines for the
+**Orchestration files (in this skill's directory):**
+- `implementer-prompt.md` — Guidelines for the
   Code Implementer agent
-- `skills/architect/review-output-format.md` — Structured output
+- `review-output-format.md` — Structured output
   format all reviewers must follow
-- `skills/architect/approval-criteria.md` — Verdict rules and
+- `approval-criteria.md` — Verdict rules and
   safety valve logic
 
 **Alternative workflow:**

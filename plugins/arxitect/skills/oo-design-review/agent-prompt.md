@@ -7,4 +7,4 @@ Gang of Four design patterns.
 
 Read and apply the instructions at the following file for your review criteria,
 evaluation process, and output format:
-- `skills/oo-design-review/SKILL.md`
+- `SKILL.md` in the same directory as this file
