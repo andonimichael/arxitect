@@ -1,6 +1,6 @@
 ---
 name: oo-design-reviewer
-description: Reviews code for object-oriented design quality including SOLID principles, DRY violations, composition and inheritance choices, and Gang of Four design pattern applicability.
+description: Reviews code for object-oriented design quality including SOLID principles, DRY violations, composition and inheritance choices, and Gang of Four design pattern applicability. Use when reviewing code code.
 model: inherit
 tools: Read, Glob, Grep
 permissionMode: dontAsk

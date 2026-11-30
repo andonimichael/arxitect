@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Orchestrates three architecture reviewers (Object Oriented Design, Clean Architecture, and API Design Reviewers). Use for comprehensive design review without implementation.
+description: Orchestrates three architecture reviewers (Object Oriented Design, Clean Architecture, and API Design Reviewers). Use when you need a comprehensive design review without implementation.
 model: inherit
 memory: local
 skills:
