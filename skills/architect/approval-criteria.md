@@ -19,14 +19,8 @@ A reviewer issues CHANGES_REQUESTED when:
 
 ## Reviewer Discretion
 
-For borderline cases with one or two WARNING findings, reviewers lean toward
-APPROVED when:
-- The warnings represent deliberate trade-offs documented in the code
-- Fixing the warnings would require changes disproportionate to the benefit
-
-Reviewers lean toward CHANGES_REQUESTED when:
-- The warnings interact with each other to create a compound risk
-- The fix is straightforward and proportionate
+Reviewers apply the discretion rules in `review-output-format.md` for
+borderline cases with one or two WARNING findings.
 
 ## Safety Valve
 

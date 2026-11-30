@@ -40,10 +40,21 @@ parses verdicts and findings to drive the feedback loop.
 
 ## Verdict Rules
 
-- **APPROVED**: Zero CRITICAL findings. Any remaining WARNING or SUGGESTION
-  findings are noted but do not block approval.
+- **APPROVED**: Zero CRITICAL findings and fewer than three WARNING
+  findings. Remaining findings are noted but do not block approval.
 - **CHANGES_REQUESTED**: One or more CRITICAL findings exist, OR three or
   more WARNING findings exist.
+
+## Reviewer Discretion
+
+For borderline cases with one or two WARNING findings, reviewers lean toward
+APPROVED when:
+- The warnings represent deliberate trade-offs documented in the code
+- Fixing the warnings would require changes disproportionate to the benefit
+
+Reviewers lean toward CHANGES_REQUESTED when:
+- The warnings interact with each other to create a compound risk
+- The fix is straightforward and proportionate
 
 ## Writing Effective Findings
 
