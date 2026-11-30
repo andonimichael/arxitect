@@ -15,15 +15,15 @@ Coding agents often burn context, waste tokens, implement partial solutions, or 
 
 ## Background
 
-Arxitect was influenced by the design of [Superpowers](https://github.com/obra/superpowers). Arxitect extends Superpower's concept of improving agents at implementing coding tasks to improving agents at broader code architecture and software design.
+Arxitect was influenced by the design of [Superpowers](https://github.com/obra/superpowers). Arxitect extends Superpowers' concept of improving agents at implementing coding tasks to improving agents at broader code architecture and software design.
 
-Modern coding agents are getting exceptionally good at implementing a given coding task. And with validation-in-the-loop, you can be reasonably confident they will implement a correct solution. However, their implementation often leaves a lot to be desired, Most notably it doesn't adhere to the decades of software design best-practices that the community has established and is often myopic to broader software quality attributes including maintainability and extensibility. To make things worse, this low code quality compounds as coding agents implement additional tasks.
+Modern coding agents are getting exceptionally good at implementing a given coding task. And with validation-in-the-loop, you can be reasonably confident they will implement a correct solution. However, their implementation often leaves a lot to be desired. Most notably, it doesn't adhere to the decades of software design best-practices that the community has established and is often myopic to broader software quality attributes including maintainability and extensibility. To make things worse, this low code quality compounds as coding agents implement additional tasks.
 
 Software design principles weren't established specifically to help humans. They were designed to make code easier to read, understand, refactor, modify, extend, test, and maintain. They proactively mitigate the risk of bugs. They reduce the surface area for changes. They minimize the amount of information needed to grok the code. All of these are just as important for agents. They reduce the amount of context needed to understand the code and make changes. They reduce the chance of bugs and improve testing efficacy. And they make agents more effective at implementing feature requests.
 
 ## How it works
 
-Arxitect provides sub-agents and skills that can implement features and review code against established design principles. These will automatically trigger when the Client determines architecture review is important for the requested changes or are relevant for the input prompt. Three specialized reviewers will examine your code from different angles:
+Arxitect provides sub-agents and skills that can implement features and review code against established design principles. These will automatically trigger when the client determines architecture review is important for the requested changes or are relevant for the input prompt. Three specialized reviewers will examine your code from different angles:
 
 - An **API Design Reviewer** assesses naming conventions, method signatures, parameter design, type safety, and REST endpoint design.
 - An **Object Oriented Design Reviewer** checks SOLID principles, DRY violations, composition vs. inheritance choices, and design pattern applicability.
@@ -38,6 +38,7 @@ Arxitect provides sub-agents and skills that can implement features and review c
 Arxitect contains the following agents:
   - `@architect` that will plan and implement your change using best practices.
   - `@architecture-review` that will review your code for adherence to best practices.
+  - Three reviewer agents (`@api-design-reviewer`, `@oo-design-reviewer`, `@clean-architecture-reviewer`) that the orchestrators run for each review.
 
 And it contains the following skills:
   - `/architect` that will plan and implement your change using best practices.
@@ -45,7 +46,7 @@ And it contains the following skills:
   - `/api-design-review` that will audit your code for adherence to api design principles.
   - `/oo-design-review` that will audit your code for adherence to object oriented design principles.
   - `/clean-architecture-review` that will audit your code for adherence to clean architecture principles.
-  - `/using-arxitect` the bootstrap skill that teaches your client how and when to use Arxitect
+  - `using-arxitect`, the bootstrap skill that teaches your client how and when to use Arxitect. It loads automatically at session start.
 
 ## Installation
 
@@ -60,7 +61,7 @@ In Claude Code, register the marketplace first:
 Then install the plugin:
 
 ```bash
-/plugin install arxitect@arxitect
+/plugin install arxitect@arxitect-marketplace
 ```
 
 Finally reload your plugins to pick up Arxitect in the current session:
