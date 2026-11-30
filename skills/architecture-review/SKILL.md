@@ -1,6 +1,7 @@
 ---
 name: architecture-review
 description: Runs all three architecture reviewers (Object Oriented Design, Clean Architecture, and API Design Reviewers).
+argument-hint: "[files, modules, or changes to review]"
 ---
 
 # Architecture Review

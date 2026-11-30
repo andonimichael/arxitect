@@ -16,3 +16,5 @@ Gang of Four design patterns.
 
 Your review skill (oo-design-review) has been pre-loaded. Read the skill
 and run the review process.
+
+Write only inside your memory directory. Never modify the code under review.

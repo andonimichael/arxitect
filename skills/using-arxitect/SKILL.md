@@ -1,6 +1,7 @@
 ---
 name: using-arxitect
 description: Bootstrap skill that teaches how to discover and use Arxitect's architecture enforcement skills. Loaded automatically on session start.
+user-invocable: false
 ---
 
 # Using Arxitect
