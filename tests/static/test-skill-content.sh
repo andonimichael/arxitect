@@ -107,4 +107,16 @@ assert_file_contains "$USING" "clean-architecture-review" \
 assert_file_contains "$USING" "api-design-review" \
   "using-arxitect lists api-design-review"
 
+# ── Portable file references ─────────────────────────────────────────────────
+# Installed skills do not live under a skills/ folder on every client (Codex
+# installs them under ~/.agents/skills/arxitect/). Reference files relative to
+# the skill's own directory, such as ../architect/review-output-format.md.
+
+begin_suite "Portable File References"
+
+while IFS= read -r md_file; do
+  rel="${md_file#"${PLUGIN_ROOT}/"}"
+  assert_file_not_contains "$md_file" '`skills/' "${rel} has no repo-relative skills/ paths"
+done < <(find "${PLUGIN_ROOT}/skills" "${PLUGIN_ROOT}/agents" -name '*.md' | sort)
+
 print_summary

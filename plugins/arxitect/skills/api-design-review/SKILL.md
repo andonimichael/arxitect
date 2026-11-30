@@ -38,7 +38,8 @@ definitions — for usability, clarity, and self-documentation.
    new you learned, following the reviewer memory guide.
 
 8. **Produce structured output.** Follow the review output format defined in
-   `skills/architect/review-output-format.md`. Every finding must
+   `../architect/review-output-format.md` (relative to this skill's
+   directory). Every finding must
    include a severity, the principle violated, affected files, and a specific
    recommendation.
 
