@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Make test scripts executable
-        run: chmod +x tests/*.sh tests/static/*.sh tests/claude-code/*.sh tests/skill-triggering/*.sh tests/explicit-skill-requests/*.sh hooks/session-start
+        run: chmod +x tests/*.sh tests/static/*.sh tests/claude-code/*.sh tests/skill-triggering/*.sh tests/explicit-skill-requests/*.sh plugins/arxitect/hooks/session-start
 
       - name: Run static tests
         run: ./tests/run-tests.sh
@@ -25,8 +25,9 @@ jobs:
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code
 
-      # Needs no API credentials. Runs without --strict until the plugin
-      # directory warnings (root CLAUDE.md, missing icon) are resolved;
-      # switch to --strict afterwards so new warnings fail the build.
-      - name: Validate plugin manifests and components
-        run: claude plugin validate .
+      # Needs no API credentials. --strict fails the build on warnings.
+      - name: Validate marketplace manifest
+        run: claude plugin validate --strict .
+
+      - name: Validate plugin
+        run: claude plugin validate --strict plugins/arxitect

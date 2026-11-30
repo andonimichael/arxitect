@@ -4,7 +4,7 @@
 set -euo pipefail
 . "$(dirname "$0")/../test-helpers.sh"
 
-HOOKS_DIR="${PROJECT_ROOT}/hooks"
+HOOKS_DIR="${PLUGIN_ROOT}/hooks"
 
 # ── Hook files exist and are executable ──────────────────────────────────────
 
@@ -35,7 +35,7 @@ assert_json_field "${HOOKS_DIR}/hooks-cursor.json" "hooks" \
 begin_suite "Session Start Output"
 
 # Test Claude Code output (CLAUDE_PLUGIN_ROOT set)
-claude_output=$(CLAUDE_PLUGIN_ROOT="${PROJECT_ROOT}" bash "${HOOKS_DIR}/session-start" 2>&1) || true
+claude_output=$(CLAUDE_PLUGIN_ROOT="${PLUGIN_ROOT}" bash "${HOOKS_DIR}/session-start" 2>&1) || true
 
 if echo "$claude_output" | python3 -c "import json,sys; json.load(sys.stdin)" 2>/dev/null; then
   pass "session-start produces valid JSON (Claude Code)"

@@ -10,7 +10,7 @@
             "name": "arxitect",
             "description": "Enforces best-practice software design & architecture",
             "version": "1.1.2",
-            "source": "./",
+            "source": "./plugins/arxitect",
             "author": {
                 "name": "Andoni Michael Garcia",
                 "email": "andoni.m.garcia@gmail.com"

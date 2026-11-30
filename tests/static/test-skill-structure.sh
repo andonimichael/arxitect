@@ -4,7 +4,7 @@
 set -euo pipefail
 . "$(dirname "$0")/../test-helpers.sh"
 
-SKILLS_DIR="${PROJECT_ROOT}/skills"
+SKILLS_DIR="${PLUGIN_ROOT}/skills"
 
 # ── All skills must have SKILL.md with name and description ──────────────────
 
@@ -44,8 +44,8 @@ LOOP_FILES=(
 )
 
 for f in "${LOOP_FILES[@]}"; do
-  assert_file_exists "${PROJECT_ROOT}/${f}" "${f} exists"
-  assert_file_not_empty "${PROJECT_ROOT}/${f}" "${f} not empty"
+  assert_file_exists "${PLUGIN_ROOT}/${f}" "${f} exists"
+  assert_file_not_empty "${PLUGIN_ROOT}/${f}" "${f} not empty"
 done
 
 # ── Shared reviewer files ────────────────────────────────────────────────────
@@ -53,8 +53,8 @@ done
 begin_suite "Shared Reviewer Files"
 
 MEMORY_GUIDE="skills/architect/reviewer-memory-guide.md"
-assert_file_exists "${PROJECT_ROOT}/${MEMORY_GUIDE}" "${MEMORY_GUIDE} exists"
-assert_file_not_empty "${PROJECT_ROOT}/${MEMORY_GUIDE}" "${MEMORY_GUIDE} not empty"
+assert_file_exists "${PLUGIN_ROOT}/${MEMORY_GUIDE}" "${MEMORY_GUIDE} exists"
+assert_file_not_empty "${PLUGIN_ROOT}/${MEMORY_GUIDE}" "${MEMORY_GUIDE} not empty"
 
 for reviewer in "${REVIEWERS[@]}"; do
   assert_file_contains "${SKILLS_DIR}/${reviewer}/SKILL.md" \

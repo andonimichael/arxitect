@@ -7,14 +7,23 @@ contains implementation and code review agents.
 
 ## Project Structure
 
-- `.claude-plugin/` - Plugin manifest for Claude Code registration
+- `plugins/arxitect/` - The installable plugin. Claude Code users get only
+  this folder.
+  - `.claude-plugin/plugin.json` - Plugin manifest for Claude Code
+  - `agents/` - Agent definitions (orchestrators and reviewers)
+  - `hooks/` - Session lifecycle hooks (bootstrap injection)
+  - `skills/` - Core skills, each in its own directory with a `SKILL.md`
+- `.claude-plugin/marketplace.json` - Claude Code marketplace, points at
+  `plugins/arxitect`
+- `.cursor-plugin/` - Plugin manifest for Cursor, points into
+  `plugins/arxitect`
+- `skills`, `agents` - Symlinks into `plugins/arxitect` for Gemini and
+  Codex, which read them from the repo root. Edit the real files under
+  `plugins/arxitect`.
+- `gemini-extension.json`, `GEMINI.md` - Gemini extension, must stay at root
 - `.codex/` - Installation instructions for ChatGPT Codex
 - `.cursor/` - Installation instructions for Cursor
-- `.cursor-plugin/` - Plugin manifest for Cursor registration
-- `agents/` - Agent definitions (orchestrators and reviewers)
-- `hooks/` - Session lifecycle hooks (bootstrap injection)
 - `scripts/` - The release script
-- `skills/` - Core skills, each in its own directory with a `SKILL.md`
 - `tests/` - Static and dynamic tests
 
 ## Development Guidelines

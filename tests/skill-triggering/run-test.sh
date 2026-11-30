@@ -17,7 +17,7 @@ if [[ -z "$SKILL_NAME" || -z "$PROMPT_FILE" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PLUGIN_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+PLUGIN_DIR="$(cd "$SCRIPT_DIR/../../plugins/arxitect" && pwd)"
 
 TIMESTAMP=$(date +%s)
 OUTPUT_DIR="/tmp/arxitect-tests/${TIMESTAMP}/skill-triggering/${SKILL_NAME}"

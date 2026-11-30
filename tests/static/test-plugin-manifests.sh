@@ -8,10 +8,10 @@ set -euo pipefail
 
 begin_suite "Claude Code Plugin Manifest"
 
-CLAUDE_MANIFEST="${PROJECT_ROOT}/.claude-plugin/plugin.json"
+CLAUDE_MANIFEST="${PLUGIN_ROOT}/.claude-plugin/plugin.json"
 
-assert_file_exists "$CLAUDE_MANIFEST" ".claude-plugin/plugin.json exists"
-assert_valid_json "$CLAUDE_MANIFEST" ".claude-plugin/plugin.json is valid JSON"
+assert_file_exists "$CLAUDE_MANIFEST" "plugins/arxitect/.claude-plugin/plugin.json exists"
+assert_valid_json "$CLAUDE_MANIFEST" "plugins/arxitect/.claude-plugin/plugin.json is valid JSON"
 assert_json_field "$CLAUDE_MANIFEST" "name" "plugin.json has 'name'"
 assert_json_field "$CLAUDE_MANIFEST" "version" "plugin.json has 'version'"
 assert_json_field "$CLAUDE_MANIFEST" "description" "plugin.json has 'description'"
@@ -66,5 +66,43 @@ GEMINI="${PROJECT_ROOT}/gemini-extension.json"
 
 assert_file_exists "$GEMINI" "gemini-extension.json exists"
 assert_valid_json "$GEMINI" "gemini-extension.json is valid JSON"
+
+# ── Cross-platform layout ────────────────────────────────────────────────────
+# Claude Code installs only plugins/arxitect/. Gemini and Codex read skills/
+# and agents/ from the repo root, which are symlinks into the plugin. There is
+# no root hooks/ link: Gemini cannot run the Claude hook format.
+# Cursor reads its root manifest, whose paths point into the plugin.
+
+begin_suite "Cross-Platform Layout"
+
+if command -v python3 &>/dev/null; then
+  marketplace_source=$(python3 -c "import json; print(json.load(open('${MARKETPLACE}'))['plugins'][0]['source'])")
+  assert_file_exists "${PROJECT_ROOT}/${marketplace_source}/.claude-plugin/plugin.json" \
+    "marketplace.json source contains a plugin manifest"
+
+  for field in skills agents hooks; do
+    cursor_path=$(python3 -c "import json; print(json.load(open('${CURSOR_MANIFEST}'))['${field}'])")
+    if [[ -e "${PROJECT_ROOT}/${cursor_path}" ]]; then
+      pass "Cursor manifest '${field}' path exists: ${cursor_path}"
+    else
+      fail "Cursor manifest '${field}' path exists: ${cursor_path}" "not found"
+    fi
+  done
+
+  cursor_hook=$(python3 -c "import json; print(json.load(open('${PLUGIN_ROOT}/hooks/hooks-cursor.json'))['hooks']['sessionStart'][0]['command'])")
+  assert_file_exists "${PROJECT_ROOT}/${cursor_hook}" "Cursor hook command resolves from the repo root"
+else
+  skip "Cross-platform manifest paths" "python3 not available"
+fi
+
+for dir in skills agents; do
+  link="${PROJECT_ROOT}/${dir}"
+  if [[ -L "$link" && "$(readlink "$link")" == "plugins/arxitect/${dir}" && -d "$link" ]]; then
+    pass "Root ${dir}/ is a relative symlink to plugins/arxitect/${dir}"
+  else
+    fail "Root ${dir}/ is a relative symlink to plugins/arxitect/${dir}" \
+      "Gemini and Codex installs read ${dir}/ from the repo root"
+  fi
+done
 
 print_summary

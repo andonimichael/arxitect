@@ -14,11 +14,17 @@ everything you need to get started.
 
 ```
 arxitect/
-├── agents/                    # Agent definitions
-├── skills/                    # Skill definitions
-├── hooks/                     # Session lifecycle hooks
+├── plugins/arxitect/          # The installable plugin
+│   ├── agents/                # Agent definitions
+│   ├── skills/                # Skill definitions
+│   └── hooks/                 # Session lifecycle hooks
+├── skills -> plugins/arxitect/skills   # Symlink for Gemini and Codex
+├── agents -> plugins/arxitect/agents   # Symlink for Gemini
 └── tests/                     # Static and behavioral tests
 ```
+
+Edit files under `plugins/arxitect/`. The root `skills` and `agents` links
+exist because Gemini and Codex read those folders from the repo root.
 
 ## Running Tests
 
