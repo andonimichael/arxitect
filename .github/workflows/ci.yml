@@ -21,3 +21,12 @@ jobs:
 
       - name: Run static tests
         run: ./tests/run-tests.sh
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      # Needs no API credentials. Runs without --strict until the plugin
+      # directory warnings (root CLAUDE.md, missing icon) are resolved;
+      # switch to --strict afterwards so new warnings fail the build.
+      - name: Validate plugin manifests and components
+        run: claude plugin validate .

@@ -57,6 +57,7 @@ if $RUN_STATIC; then
 
   STATIC_SUITES=(
     "test-skill-structure"
+    "test-agent-structure"
     "test-hooks"
     "test-plugin-manifests"
     "test-skill-content"

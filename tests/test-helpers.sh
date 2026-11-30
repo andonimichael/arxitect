@@ -175,8 +175,10 @@ assert_equals() {
 yaml_field() {
   local file="$1"
   local field="$2"
+  # A missing field yields empty output rather than a non-zero exit, so
+  # callers running under `set -e` can report the failure and continue.
   sed -n '/^---$/,/^---$/p' "$file" \
-    | grep -E "^${field}:" \
+    | { grep -E "^${field}:" || true; } \
     | head -1 \
     | sed "s/^${field}:[[:space:]]*//"
 }
