@@ -33,8 +33,10 @@ Orchestrator agents (`architect`, `architecture-review`) delegate to their
 corresponding skills. Reviewer agents (`oo-design-reviewer`,
 `clean-architecture-reviewer`, `api-design-reviewer`) are spawned by the
 architecture-review orchestrator with read-only tools, pre-loaded skills,
-and persistent local memory. `reviewer-memory-guide.md` is a shared guide
-for what reviewers should remember across reviews.
+and persistent local memory. `skills/architect/reviewer-memory-guide.md` is
+a shared guide for what reviewers should remember across reviews. Each
+reviewer skill reads it only when the agent has persistent memory. Keep
+non-agent Markdown out of `agents/`: every `.md` there loads as an agent.
 
 Subagent prompt templates (`agent-prompt.md`) live alongside their skill as
 a fallback for environments that do not support named agent definitions.

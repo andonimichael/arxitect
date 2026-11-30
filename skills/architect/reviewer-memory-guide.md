@@ -43,12 +43,10 @@ internal prototype.
 - Anything a quick Glob or Grep can answer
 - Temporary state or in-progress work details
 
-## How to Update Memory
+## When to Update Memory
 
 - On your first review of a codebase, spend a moment documenting the layout
   and patterns you discover. This is an investment that pays off on every
   subsequent review.
-- On subsequent reviews, read your memory first, then update only what has
-  changed: new modules, shifted patterns, newly defended decisions.
-- Keep entries concise. Prefer structured lists over prose.
-- Remove entries that are no longer accurate.
+- On subsequent reviews, update only what has changed: new modules, shifted
+  patterns, newly defended decisions.
