@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Runs all three architecture reviewers (Object Oriented Design, Clean Architecture, and API Design Reviewers).
+description: Runs the Object Oriented Design, Clean Architecture, and API Design reviewers in parallel and combines their findings into one report. Use when reviewing code for overall design quality.
 argument-hint: "[files, modules, or changes to review]"
 ---
 
