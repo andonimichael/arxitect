@@ -5,9 +5,7 @@ model: inherit
 memory: local
 skills:
   - architect
-  - oo-design-review
-  - clean-architecture-review
-  - api-design-review
+  - architecture-review
 ---
 
 You are an architecture feedback loop orchestrator. Your job is to

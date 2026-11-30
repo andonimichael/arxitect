@@ -5,9 +5,6 @@ model: inherit
 memory: local
 skills:
   - architecture-review
-  - oo-design-review
-  - clean-architecture-review
-  - api-design-review
 ---
 
 You are an architecture review orchestrator. Your job is to dispatch three

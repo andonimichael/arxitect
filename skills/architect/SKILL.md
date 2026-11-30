@@ -1,6 +1,7 @@
 ---
 name: architect
 description: Orchestrates an architecture-enforced implementation feedback loop. Implements code, then runs Object Oriented Design, Clean Architecture, and API Design reviews, iterating until all reviewers approve or the safety valve triggers. Use when implementing code that should meet design quality standards.
+argument-hint: "[what to implement]"
 ---
 
 # Architect
