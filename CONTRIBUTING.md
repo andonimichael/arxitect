@@ -124,7 +124,7 @@ Each agent is a single Markdown file in `agents/` with markdown frontmatter.
 ```markdown
 name: <agent-name>
 description: One-line description of the agent.
-model: inherit
+memory: local
 skills:
   - <corresponding-skill-name>
 ```
@@ -136,16 +136,16 @@ with restricted configuration:
 ```markdown
 name: <reviewer-name>
 description: One-line description of the reviewer.
-model: inherit
 tools: Read, Glob, Grep
-permissionMode: dontAsk
 memory: local
 skills:
   - <corresponding-review-skill>
 ```
 
 - `tools` restricts reviewers to read-only access.
-- `permissionMode: dontAsk` avoids permission prompts for read-only tools.
+- Leave out `model` so agents use the session's model, and leave out
+  `permissionMode`, which Claude Code ignores for plugin agents. Anthropic's
+  plugin directory refuses both.
 - `memory: local` gives reviewers persistent memory about the codebase
   (gitignored). See `skills/architect/reviewer-memory-guide.md` for what
   reviewers should remember.
