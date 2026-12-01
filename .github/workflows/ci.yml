@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Make test scripts executable
-        run: chmod +x tests/*.sh tests/static/*.sh tests/claude-code/*.sh tests/skill-triggering/*.sh tests/explicit-skill-requests/*.sh plugins/arxitect/hooks/session-start
+        run: chmod +x tests/*.sh tests/static/*.sh tests/claude-code/*.sh tests/skill-triggering/*.sh tests/explicit-skill-requests/*.sh plugins/arxitect/hooks/session-start scripts/build-claude-directory.sh
 
       - name: Run static tests
         run: ./tests/run-tests.sh
@@ -31,3 +31,10 @@ jobs:
 
       - name: Validate plugin
         run: claude plugin validate --strict plugins/arxitect
+
+      # The claude-directory branch build. Not --strict: the directory
+      # profile warns about the optional icon.
+      - name: Validate directory build
+        run: |
+          ./scripts/build-claude-directory.sh "$RUNNER_TEMP/claude-directory"
+          claude plugin validate --profile directory "$RUNNER_TEMP/claude-directory"

@@ -60,6 +60,13 @@ jobs:
           EOF
           )"
 
+      # Build before anything is pushed, so a build that the directory would
+      # refuse stops the release.
+      - name: Build directory release
+        run: |
+          chmod +x scripts/build-claude-directory.sh
+          ./scripts/build-claude-directory.sh "$RUNNER_TEMP/claude-directory"
+
       - name: Create and push tag
         run: |
           TAG="v${{ steps.release.outputs.new_version }}"
@@ -91,3 +98,37 @@ jobs:
           fi
 
           gh release create "${TAG}" "${NOTES_ARGS[@]}"
+
+      # Anthropic's plugin directory tracks the claude-directory branch, whose
+      # root is the plugin without hooks. It is protected like main, and this
+      # step pushes with the same release credentials. Every other client
+      # installs from main.
+      - name: Publish to claude-directory branch
+        env:
+          VERSION: ${{ steps.release.outputs.new_version }}
+        run: |
+          set -euo pipefail
+          SOURCE_SHA=$(git rev-parse --short HEAD)
+          work="$RUNNER_TEMP/claude-directory-branch"
+
+          # A worktree shares this checkout's credentials and git identity.
+          if git ls-remote --exit-code --heads origin claude-directory >/dev/null; then
+            git fetch origin claude-directory
+            git worktree add -B claude-directory "$work" origin/claude-directory
+          else
+            git worktree add --detach "$work"
+            git -C "$work" switch --orphan claude-directory
+          fi
+
+          # Replace the branch contents with the new build.
+          find "$work" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -r {} +
+          cp -R "$RUNNER_TEMP/claude-directory/." "$work/"
+
+          git -C "$work" add -A
+          if git -C "$work" diff --cached --quiet; then
+            echo "claude-directory is already up to date"
+            exit 0
+          fi
+          git -C "$work" commit -m "Release v${VERSION}" \
+            -m "Built from ${SOURCE_SHA} on main by scripts/build-claude-directory.sh."
+          git -C "$work" push origin claude-directory

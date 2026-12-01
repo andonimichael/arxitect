@@ -62,6 +62,7 @@ if $RUN_STATIC; then
     "test-plugin-manifests"
     "test-skill-content"
     "test-docs"
+    "test-claude-directory-build"
   )
 
   for suite in "${STATIC_SUITES[@]}"; do
