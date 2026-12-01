@@ -42,8 +42,9 @@ Each skill lives in `skills/<skill-name>/SKILL.md` with YAML frontmatter
 Orchestrator agents (`architect`, `architecture-review`) delegate to their
 corresponding skills. Reviewer agents (`oo-design-reviewer`,
 `clean-architecture-reviewer`, `api-design-reviewer`) are spawned by the
-architecture-review orchestrator with read-only tools, pre-loaded skills,
-and persistent local memory. `skills/architect/reviewer-memory-guide.md` is
+architecture-review orchestrator with read-only tools and persistent local
+memory. Each agent loads its skill with the Skill tool, because the
+directory refuses the `skills` key. `skills/architect/reviewer-memory-guide.md` is
 a shared guide for what reviewers should remember across reviews. Each
 reviewer skill reads it only when the agent has persistent memory. Keep
 non-agent Markdown out of `agents/`: every `.md` there loads as an agent.
@@ -57,6 +58,9 @@ The directory refuses hooks, scripts, and symlinks from organizations that
 aren't Verified. Additionally, the plugin tracks the repo root, so we created
 a `claude-directory` branch instead of `main`. Each release builds
 that branch with `scripts/build-claude-directory.sh`. Never edit `claude-directory` by hand. Every other client installs from `main`.
+
+The directory also refuses frontmatter keys outside a list it doesn't
+publish. The build script allows only keys the directory has accepted.
 
 ### Commits
 

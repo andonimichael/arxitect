@@ -80,8 +80,8 @@ Each skill lives in `skills/<skill-name>/` and contains:
   as necessary. All additional context, instructions, grading criteria, etc.
   should be progressively disclosed as skills are run via file pointers.
 - **Named agents over inline prompts** — Reviewer agents have dedicated
-  definitions in `agents/` with pre-loaded skills, tool restrictions, and
-  memory. The `agent-prompt.md` files remain as fallbacks for environments
+  definitions in `agents/` with tool restrictions and memory, and each loads
+  its own review skill. The `agent-prompt.md` files remain as fallbacks for environments
   that do not support named agent definitions.
 - **Reference material is skill-scoped** — Each reviewer owns its own
   reference files for isolation.
@@ -125,8 +125,6 @@ Each agent is a single Markdown file in `agents/` with markdown frontmatter.
 name: <agent-name>
 description: One-line description of the agent.
 memory: local
-skills:
-  - <corresponding-skill-name>
 ```
 
 **Reviewer agents** (oo-design-reviewer, clean-architecture-reviewer,
@@ -136,13 +134,14 @@ with restricted configuration:
 ```markdown
 name: <reviewer-name>
 description: One-line description of the reviewer.
-tools: Read, Glob, Grep
+tools: Read, Glob, Grep, Skill
 memory: local
-skills:
-  - <corresponding-review-skill>
 ```
 
-- `tools` restricts reviewers to read-only access.
+- `tools` restricts reviewers to read-only access. `Skill` lets them load
+  their review skill.
+- Leave out `skills`. Anthropic's plugin directory refuses it, so each
+  agent's instructions tell it to load its skill with the Skill tool.
 - Leave out `model` so agents use the session's model, and leave out
   `permissionMode`, which Claude Code ignores for plugin agents. Anthropic's
   plugin directory refuses both.

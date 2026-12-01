@@ -67,12 +67,32 @@ while IFS= read -r file; do
   fi
 done < <(find "$OUT" -mindepth 1 \( -type f -o -type l \) | sort)
 
-# The directory refuses frontmatter keys outside its allowed list, and a
-# model that isn't a model name. These are the keys it has refused before.
-while IFS= read -r match; do
-  echo "Not allowed (frontmatter): ${match#"${OUT}/"}" >&2
-  problems=$((problems + 1))
-done < <(grep -rnE '^(permissionMode:|model: *inherit)' "$OUT" --include='*.md' || true)
+# The directory refuses frontmatter keys outside a list it doesn't publish,
+# and frontmatter that isn't plain `key: value` lines. It has refused
+# `skills`, `model: inherit` and `permissionMode` here. These are the keys
+# this plugin uses that it accepts. Add a key only after the portal's
+# Validate step accepts it.
+ALLOWED_KEYS=" name description tools memory argument-hint user-invocable "
+
+while IFS= read -r file; do
+  rel="${file#"${OUT}/"}"
+  [[ "$(head -n 1 "$file")" == "---" ]] || continue
+  line_no=1
+  while IFS= read -r line; do
+    line_no=$((line_no + 1))
+    [[ "$line" == "---" ]] && break
+    if [[ "$line" =~ ^([A-Za-z][A-Za-z0-9_-]*):([[:space:]]|$) ]]; then
+      key="${BASH_REMATCH[1]}"
+      if [[ "$ALLOWED_KEYS" != *" ${key} "* ]]; then
+        echo "Not allowed (frontmatter key): ${rel}:${line_no} ${key}" >&2
+        problems=$((problems + 1))
+      fi
+    else
+      echo "Not allowed (frontmatter line, not key: value): ${rel}:${line_no}" >&2
+      problems=$((problems + 1))
+    fi
+  done < <(tail -n +2 "$file")
+done < <(find "$OUT" -name '*.md' -type f | sort)
 
 if [[ -d "$OUT/hooks" ]]; then
   echo "Not allowed (hooks folder): hooks/" >&2

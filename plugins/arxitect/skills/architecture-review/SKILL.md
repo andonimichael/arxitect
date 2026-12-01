@@ -42,7 +42,7 @@ allow them to review the code for their lens.
 
 **If the environment supports named agent definitions** (e.g., Claude Code
 `subagent_type`), use the dedicated reviewer agents below. They are
-pre-configured with read-only tools and pre-loaded review skills. Pass only
+pre-configured with read-only tools and load their own review skills. Pass only
 the file list and any additional context in the prompt.
 
 **If not**, spawn generic agents and tell each to read its `agent-prompt.md`
@@ -103,8 +103,8 @@ reviewers or compound across domains.]
 
 - **Read-only.** No reviewer may modify files.
 - **Progressive disclosure.** Do not pre-load reviewer reference files
-  into prompts. Each agent reads its own material — either via pre-loaded
-  skills (named agents) or by reading its `agent-prompt.md` (fallback).
+  into prompts. Each agent reads its own material — either by loading its
+  review skill (named agents) or by reading its `agent-prompt.md` (fallback).
 - **Preserve finding structure.** The structured finding format enables
   downstream use (e.g., feeding findings into the architect).
   Do not summarize away the detail.

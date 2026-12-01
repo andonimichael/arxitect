@@ -66,7 +66,7 @@ run_review "Use the arxitect:oo-design-review skill to review order_service.py."
 assert_read_expected "$LOG1" "Skill reads review-output-format.md from the plugin"
 echo ""
 
-echo "Test 2: named reviewer agent with the skill preloaded..."
+echo "Test 2: named reviewer agent that loads its skill..."
 LOG2="$LOG_DIR/agent.json"
 run_review "Use the arxitect:oo-design-reviewer agent to review order_service.py." "$LOG2"
 assert_read_expected "$LOG2" "Reviewer agent reads review-output-format.md from the plugin"
