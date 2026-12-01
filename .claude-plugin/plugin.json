@@ -1,0 +1,23 @@
+{
+    "name": "arxitect",
+    "version": "1.2.1",
+    "description": "Enforces best-practice software design & architecture",
+    "author": {
+        "name": "Andoni Michael Garcia",
+        "email": "andoni.m.garcia@gmail.com"
+    },
+    "homepage": "https://github.com/andonimichael/arxitect",
+    "repository": "https://github.com/andonimichael/arxitect",
+    "license": "MIT",
+    "keywords": [
+        "software-design",
+        "software-architecture",
+        "best-practice",
+        "solid",
+        "solid-principles",
+        "design-patterns",
+        "object-oriented-design",
+        "clean-architecture",
+        "api-design"
+    ]
+}
