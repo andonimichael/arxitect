@@ -37,6 +37,13 @@ for entry in "${PLUGIN_ROOT}"/.claude-plugin "${PLUGIN_ROOT}"/*; do
   cp -R "$entry" "$OUT/"
 done
 
+# The directory refuses the agents' `memory` key. Main keeps it, and the
+# reviewer skills already work without memory.
+for agent in "$OUT"/agents/*.md; do
+  grep -v '^memory:' "$agent" > "$agent.tmp"
+  mv "$agent.tmp" "$agent"
+done
+
 # ── Add the listing files ────────────────────────────────────────────────────
 
 cp "${PROJECT_ROOT}/README.md" "${PROJECT_ROOT}/LICENSE" "$OUT/"
@@ -69,10 +76,10 @@ done < <(find "$OUT" -mindepth 1 \( -type f -o -type l \) | sort)
 
 # The directory refuses frontmatter keys outside a list it doesn't publish,
 # and frontmatter that isn't plain `key: value` lines. It has refused
-# `skills`, `model: inherit` and `permissionMode` here. These are the keys
-# this plugin uses that it accepts. Add a key only after the portal's
-# Validate step accepts it.
-ALLOWED_KEYS=" name description tools memory argument-hint user-invocable "
+# `skills`, `memory`, `model: inherit` and `permissionMode` here. These are
+# the keys this plugin uses that it accepts. Add a key only after the
+# portal's Validate step accepts it.
+ALLOWED_KEYS=" name description tools argument-hint user-invocable "
 
 while IFS= read -r file; do
   rel="${file#"${OUT}/"}"
