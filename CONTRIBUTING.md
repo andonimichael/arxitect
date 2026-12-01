@@ -164,6 +164,16 @@ corresponding skills.
 4. Verify your changes: `npm run test:all`.
 5. Push a pull request against `main`.
 
+## Releases
+
+Releases run from the **Release** workflow in GitHub Actions. It bumps the
+version in every manifest, tags the release, and creates a GitHub release.
+It then rebuilds the `claude-directory` branch, which Anthropic's plugin
+directory tracks, with `scripts/build-claude-directory.sh`. That branch holds
+the plugin without its session-start hook, because the directory refuses hooks
+and scripts from organizations that aren't Verified. It is protected like
+`main`. Only the release workflow should update it.
+
 ## Commit Messages
 
 Follow [Chris Beams'](https://cbea.ms/git-commit) seven rules of a great git commit message:

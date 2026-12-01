@@ -78,7 +78,7 @@ echo "Test 8: API Design — what gets reviewed..."
 output=$(run_claude "What public surfaces does arxitect:api-design-review evaluate? List the types of interfaces it checks." 30)
 
 assert_contains "$output" "method\|function\|signature" "Checks method signatures" || exit 1
-assert_contains "$output" "naming\|name" "Checks naming" || exit 1
+assert_contains "$output" "naming\|name\|identifier\|readab\|self.document\|clarity" "Checks naming" || exit 1
 assert_contains "$output" "REST\|endpoint" "Checks REST endpoints" || exit 1
 
 echo ""

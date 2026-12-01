@@ -23,7 +23,8 @@ contains implementation and code review agents.
 - `gemini-extension.json`, `GEMINI.md` - Gemini extension, must stay at root
 - `.codex/` - Installation instructions for ChatGPT Codex
 - `.cursor/` - Installation instructions for Cursor
-- `scripts/` - The release script
+- `scripts/` - The release script, and `build-claude-directory.sh`, which builds the
+  plugin for Anthropic's plugin directory
 - `tests/` - Static and dynamic tests
 
 ## Development Guidelines
@@ -49,6 +50,13 @@ non-agent Markdown out of `agents/`: every `.md` there loads as an agent.
 
 Subagent prompt templates (`agent-prompt.md`) live alongside their skill as
 a fallback for environments that do not support named agent definitions.
+
+### Anthropic's Plugin Directory
+
+The directory refuses hooks, scripts, and symlinks from organizations that
+aren't Verified. Additionally, the plugin tracks the repo root, so we created
+a `claude-directory` branch instead of `main`. Each release builds
+that branch with `scripts/build-claude-directory.sh`. Never edit `claude-directory` by hand. Every other client installs from `main`.
 
 ### Commits
 

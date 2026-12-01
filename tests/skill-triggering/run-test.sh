@@ -17,7 +17,9 @@ if [[ -z "$SKILL_NAME" || -z "$PROMPT_FILE" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PLUGIN_DIR="$(cd "$SCRIPT_DIR/../../plugins/arxitect" && pwd)"
+# ARXITECT_PLUGIN_DIR overrides the plugin under test, for example to compare
+# triggering with and without the session-start hook.
+PLUGIN_DIR="${ARXITECT_PLUGIN_DIR:-$(cd "$SCRIPT_DIR/../../plugins/arxitect" && pwd)}"
 
 TIMESTAMP=$(date +%s)
 OUTPUT_DIR="/tmp/arxitect-tests/${TIMESTAMP}/skill-triggering/${SKILL_NAME}"
@@ -36,6 +38,35 @@ cp "$PROMPT_FILE" "$OUTPUT_DIR/prompt.txt"
 
 LOG_FILE="$OUTPUT_DIR/claude-output.json"
 cd "$OUTPUT_DIR"
+
+# A small codebase, so prompts that point at src/ have something to review
+# instead of spending their turns searching for it.
+mkdir -p src
+cat > src/user_service.py <<'PY'
+from src.database import Database
+
+
+class UserService:
+    def __init__(self):
+        self.db = Database()
+
+    def register(self, email, password):
+        if "@" not in email:
+            raise ValueError("bad email")
+        self.db.execute(f"INSERT INTO users VALUES ('{email}', '{password}')")
+        print(f"Welcome email sent to {email}")
+PY
+cat > src/database.py <<'PY'
+import sqlite3
+
+
+class Database:
+    def __init__(self):
+        self.conn = sqlite3.connect("app.db")
+
+    def execute(self, sql):
+        return self.conn.execute(sql)
+PY
 
 echo "Running claude -p with natural prompt..."
 timeout 300 claude -p "$PROMPT" \
