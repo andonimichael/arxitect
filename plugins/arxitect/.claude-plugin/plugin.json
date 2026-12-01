@@ -1,6 +1,6 @@
 {
     "name": "arxitect",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "description": "Enforces best-practice software design & architecture",
     "author": {
         "name": "Andoni Michael Garcia",
