@@ -1,9 +1,7 @@
 ---
 name: api-design-reviewer
 description: Reviews code for API design quality including naming conventions, self-documenting interfaces, method signatures, parameter design, type safety, and REST endpoint design. Use when reviewing code and the API surface has changed. Use when reviewing code that has API surface changes.
-model: inherit
 tools: Read, Glob, Grep
-permissionMode: dontAsk
 memory: local
 skills:
   - api-design-review

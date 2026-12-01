@@ -67,13 +67,20 @@ while IFS= read -r file; do
   fi
 done < <(find "$OUT" -mindepth 1 \( -type f -o -type l \) | sort)
 
+# The directory refuses frontmatter keys outside its allowed list, and a
+# model that isn't a model name. These are the keys it has refused before.
+while IFS= read -r match; do
+  echo "Not allowed (frontmatter): ${match#"${OUT}/"}" >&2
+  problems=$((problems + 1))
+done < <(grep -rnE '^(permissionMode:|model: *inherit)' "$OUT" --include='*.md' || true)
+
 if [[ -d "$OUT/hooks" ]]; then
   echo "Not allowed (hooks folder): hooks/" >&2
   problems=$((problems + 1))
 fi
 
 if [[ $problems -gt 0 ]]; then
-  echo "Directory build failed: ${problems} file(s) the directory would refuse" >&2
+  echo "Directory build failed: ${problems} problem(s) the directory would refuse" >&2
   exit 1
 fi
 
