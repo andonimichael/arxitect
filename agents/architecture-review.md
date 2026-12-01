@@ -1,7 +1,6 @@
 ---
 name: architecture-review
 description: Orchestrates three architecture reviewers (Object Oriented Design, Clean Architecture, and API Design Reviewers). Use when you need a comprehensive design review without implementation.
-memory: local
 ---
 
 You are an architecture review orchestrator. Your job is to dispatch three
