@@ -1,25 +1,8 @@
 # Arxitect
 
-[![CI](https://github.com/andonimichael/arxitect/actions/workflows/ci.yml/badge.svg)](https://github.com/andonimichael/arxitect/actions/workflows/ci.yml)
-[![Release](https://github.com/andonimichael/arxitect/actions/workflows/release.yml/badge.svg)](https://github.com/andonimichael/arxitect/actions/workflows/release.yml)
-![Version](https://img.shields.io/github/v/release/andonimichael/arxitect)
-
 Arxitect is an agentic coding plugin that enforces best-practice software design & architecture. It adds implementation agents and architecture reviewers to your client that enforce API Design, Object-Oriented Design, and Clean Architecture standards.
 
 Coding agents often burn context, waste tokens, implement partial solutions, or miss major components of coding tasks because they naturally implement repetitive, brittle, and tactical code. Software design principles weren't meant to be just for humans. They were meant to make all code easier and safer to read, understand, refactor, modify, extend, test, and maintain. Arxitect helps coding agents build robust software through best practice design and architecture. It helps coding agents write better code. And in turn, coding agents become more efficient and more accurate.
-
-<p align="center">
-  <img src="assets/images/claude_code_skill_triggering.png" alt="Screenshot: Claude Code skill triggering" width="400"/>
-</p>
-
-
-## Background
-
-Arxitect was influenced by the design of [Superpowers](https://github.com/obra/superpowers). Arxitect extends Superpowers' concept of improving agents at implementing coding tasks to improving agents at broader code architecture and software design.
-
-Modern coding agents are getting exceptionally good at implementing a given coding task. And with validation-in-the-loop, you can be reasonably confident they will implement a correct solution. However, their implementation often leaves a lot to be desired. Most notably, it doesn't adhere to the decades of software design best-practices that the community has established and is often myopic to broader software quality attributes including maintainability and extensibility. To make things worse, this low code quality compounds as coding agents implement additional tasks.
-
-Software design principles weren't established specifically to help humans. They were designed to make code easier to read, understand, refactor, modify, extend, test, and maintain. They proactively mitigate the risk of bugs. They reduce the surface area for changes. They minimize the amount of information needed to grok the code. All of these are just as important for agents. They reduce the amount of context needed to understand the code and make changes. They reduce the chance of bugs and improve testing efficacy. And they make agents more effective at implementing feature requests.
 
 ## How it works
 
@@ -28,10 +11,6 @@ Arxitect provides sub-agents and skills that can implement features and review c
 - An **API Design Reviewer** assesses naming conventions, method signatures, parameter design, type safety, and REST endpoint design.
 - An **Object Oriented Design Reviewer** checks SOLID principles, DRY violations, composition vs. inheritance choices, and design pattern applicability.
 - A **Clean Architecture Reviewer** evaluates component cohesion (REP, CRP, CCP), component coupling (ADP, SDP, SAP), and quality attributes like maintainability and testability.
-
-<p align="center">
-  <img src="assets/images/claude_code_oo_design_review.png" alt="Screenshot: Claude Code OO design review" width="600"/>
-</p>
 
 ## What it contains
 
@@ -46,67 +25,6 @@ And it contains the following skills:
   - `/api-design-review` that will audit your code for adherence to api design principles.
   - `/oo-design-review` that will audit your code for adherence to object oriented design principles.
   - `/clean-architecture-review` that will audit your code for adherence to clean architecture principles.
-  - `using-arxitect`, the bootstrap skill that teaches your client how and when to use Arxitect. It loads automatically at session start.
-
-## Installation
-
-### Claude Code (via Plugin Marketplace)
-
-In Claude Code, register the marketplace first:
-
-```bash
-/plugin marketplace add andonimichael/arxitect
-```
-
-Then install the plugin:
-
-```bash
-/plugin install arxitect@arxitect-marketplace
-```
-
-Finally reload your plugins to pick up Arxitect in the current session:
-
-```bash
-/reload-plugins
-```
-
-> **Tip:** To automatically [keep plugins up-to-date](https://code.claude.com/docs/en/discover-plugins#configure-auto-updates), open `/plugin`, go to **Marketplaces**, select `arxitect`, and choose **Enable auto-update**. Claude Code will automatically refresh the marketplace and plugins at startup.
-
-### Cursor
-
-Clone the repository into Cursor's local plugin directory:
-
-```bash
-git clone https://github.com/andonimichael/arxitect.git ~/.cursor/plugins/local/arxitect
-```
-
-Then restart Cursor or run **Developer: Reload Window**.
-
-### Codex
-
-Clone the repository into Codex:
-
-```
-git clone https://github.com/andonimichael/arxitect.git ~/.codex/arxitect
-```
-
-Then symlink the skills into Codex's agent skills directory:
-
-```
-ln -s ~/.codex/arxitect/skills ~/.agents/skills/arxitect
-```
-
-Finally, restart Codex to pick up the new skills.
-
-### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/andonimichael/arxitect
-```
-
-### Verify Installation
-
-Ask your client about Arxitect or ask your agent to review your code's architecture. It should automatically invoke the relevant Arxitect skill.
 
 ## Common Use Patterns
 
@@ -115,3 +33,15 @@ Ask your client about Arxitect or ask your agent to review your code's architect
 3. Please review your changes for software design principles.
 4. Does class `Z` follow good object oriented design?
 5. Build me new API routes for class `Z`.
+
+## What it runs and sends
+
+Arxitect is plain Markdown. It ships no scripts, hooks, or servers, makes no network requests, and sends no data anywhere. The reviewers only read your code. The architect only changes code to implement what you ask for.
+
+## Support
+
+Report bugs and request features at https://github.com/andonimichael/arxitect/issues.
+
+## License
+
+MIT. See `LICENSE`.
