@@ -7,8 +7,8 @@
 # The directory installs the folder it tracks as the plugin root, and it
 # refuses hooks, scripts, symlinks, and other restricted files from
 # organizations that aren't Verified. This copies plugins/arxitect/ without
-# its hooks, adds the README, license, and README images, and checks that
-# every file is one the directory accepts.
+# its hooks, adds the license, and checks that every file is one the
+# directory accepts.
 #
 # The release workflow commits the result to the claude-directory branch.
 # Every other client installs from main.
@@ -46,9 +46,9 @@ done
 
 # ── Add the listing files ────────────────────────────────────────────────────
 
-cp "${PROJECT_ROOT}/README.md" "${PROJECT_ROOT}/LICENSE" "$OUT/"
-mkdir -p "$OUT/assets/images"
-cp "${PROJECT_ROOT}"/assets/images/*.png "$OUT/assets/images/"
+# The plugin folder has its own README. The directory refuses text changes
+# to a plugin that ships images, so the build ships none.
+cp "${PROJECT_ROOT}/LICENSE" "$OUT/"
 
 # ── Check every file is one the directory accepts ────────────────────────────
 
@@ -61,7 +61,7 @@ while IFS= read -r file; do
     continue
   fi
   case "$rel" in
-    LICENSE|*.md|*.json|*.png) ;;
+    LICENSE|*.md|*.json) ;;
     *)
       echo "Not allowed (file type): ${rel}" >&2
       problems=$((problems + 1))
