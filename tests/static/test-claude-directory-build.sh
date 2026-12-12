@@ -30,9 +30,12 @@ fi
 links=$(find "$OUT" -type l | wc -l | tr -d ' ')
 assert_equals "0" "$links" "Build has no symlinks"
 
-# Every README image must ship with the build.
-while IFS= read -r image; do
-  assert_file_exists "${OUT}/${image}" "README image ships with the build: ${image}"
-done < <(grep -oE 'src="assets/[^"]+"' "${PROJECT_ROOT}/README.md" | sed -E 's/^src="//; s/"$//')
+# The directory refuses text changes to a plugin that ships images.
+images=$(find "$OUT" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \
+  -o -iname '*.gif' -o -iname '*.webp' -o -iname '*.svg' \) | wc -l | tr -d ' ')
+assert_equals "0" "$images" "Build has no images"
+
+image_refs=$(grep -ciE '<img|!\[' "${OUT}/README.md" || true)
+assert_equals "0" "$image_refs" "README shows no images"
 
 print_summary

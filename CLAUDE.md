@@ -10,6 +10,8 @@ contains implementation and code review agents.
 - `plugins/arxitect/` - The installable plugin. Claude Code users get only
   this folder.
   - `.claude-plugin/plugin.json` - Plugin manifest for Claude Code
+  - `README.md` - Short README for Claude Code users and Anthropic's plugin
+    directory. No images or install commands for other clients.
   - `agents/` - Agent definitions (orchestrators and reviewers)
   - `hooks/` - Session lifecycle hooks (bootstrap injection)
   - `skills/` - Core skills, each in its own directory with a `SKILL.md`
