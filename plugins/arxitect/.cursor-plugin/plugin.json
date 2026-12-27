@@ -1,0 +1,16 @@
+{
+    "name": "arxitect",
+    "displayName": "Arxitect",
+    "description": "Enforces best-practice software design & architecture",
+    "skills": "./skills/",
+    "agents": "./agents/",
+    "hooks": {
+        "hooks": {
+            "sessionStart": [
+                {
+                    "command": "./hooks/session-start"
+                }
+            ]
+        }
+    }
+}

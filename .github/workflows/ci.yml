@@ -38,3 +38,6 @@ jobs:
         run: |
           ./scripts/build-claude-directory.sh "$RUNNER_TEMP/claude-directory"
           claude plugin validate --profile directory "$RUNNER_TEMP/claude-directory"
+
+      - name: Validate Grok Build
+        run: ./tests/grok-build-directory/run-scan.sh

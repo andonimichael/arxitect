@@ -10,6 +10,9 @@ contains implementation and code review agents.
 - `plugins/arxitect/` - The installable plugin. Claude Code users get only
   this folder.
   - `.claude-plugin/plugin.json` - Plugin manifest for Claude Code
+  - `.cursor-plugin/plugin.json` - Lets the Grok Build (formerly Cursor)
+    directory find the plugin, since it doesn't follow symlinks. It has no
+    version, so releases don't touch it.
   - `README.md` - Short README for Claude Code users and Anthropic's plugin
     directory. No images or install commands for other clients.
   - `agents/` - Agent definitions (orchestrators and reviewers)

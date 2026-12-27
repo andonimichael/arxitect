@@ -32,6 +32,15 @@ CURSOR_MANIFEST="${PROJECT_ROOT}/.cursor-plugin/plugin.json"
 assert_file_exists "$CURSOR_MANIFEST" ".cursor-plugin/plugin.json exists"
 assert_valid_json "$CURSOR_MANIFEST" ".cursor-plugin/plugin.json is valid JSON"
 
+# The Grok Build (formerly Cursor) directory reads GitHub's file tree. It does
+# not follow symlinks or the paths in the root manifest, but it scans every
+# folder with its own .cursor-plugin/plugin.json.
+NESTED_CURSOR_MANIFEST="${PLUGIN_ROOT}/.cursor-plugin/plugin.json"
+
+assert_file_exists "$NESTED_CURSOR_MANIFEST" "plugins/arxitect/.cursor-plugin/plugin.json exists"
+assert_valid_json "$NESTED_CURSOR_MANIFEST" "plugins/arxitect/.cursor-plugin/plugin.json is valid JSON"
+assert_json_field "$NESTED_CURSOR_MANIFEST" "name" "nested Cursor manifest has 'name'"
+
 begin_suite "Package Configuration"
 
 PKG="${PROJECT_ROOT}/package.json"
