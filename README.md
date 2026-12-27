@@ -3,6 +3,7 @@
 [![CI](https://github.com/andonimichael/arxitect/actions/workflows/ci.yml/badge.svg)](https://github.com/andonimichael/arxitect/actions/workflows/ci.yml)
 [![Release](https://github.com/andonimichael/arxitect/actions/workflows/release.yml/badge.svg)](https://github.com/andonimichael/arxitect/actions/workflows/release.yml)
 ![Version](https://img.shields.io/github/v/release/andonimichael/arxitect)
+
 [![Anthropic Directory](https://img.shields.io/badge/Anthropic_Directory-listed-d97757)](https://claude.ai/plugins/id/9efeddf0-1520-4199-82a6-5bf4532fbbc8%40anthropic-plugin-directory)
 [![Grok Build Directory](https://img.shields.io/badge/Grok_Build_Directory-listed-d97757)](https://grok-build.directory/plugins/arxitect)
 
