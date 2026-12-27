@@ -63,6 +63,10 @@ if command -v python3 &>/dev/null; then
     "package.json and plugin.json versions match"
   assert_equals "$pkg_version" "$marketplace_version" \
     "package.json and marketplace.json versions match"
+
+  nested_cursor_version=$(python3 -c "import json; print(json.load(open('${NESTED_CURSOR_MANIFEST}'))['version'])")
+  assert_equals "$pkg_version" "$nested_cursor_version" \
+    "package.json and nested Cursor manifest versions match"
 else
   skip "Version consistency" "python3 not available"
 fi

@@ -73,6 +73,7 @@ VERSION_FILES=(
   "plugins/arxitect/.claude-plugin/plugin.json"
   ".claude-plugin/marketplace.json"
   ".cursor-plugin/plugin.json"
+  "plugins/arxitect/.cursor-plugin/plugin.json"
   "gemini-extension.json"
 )
 

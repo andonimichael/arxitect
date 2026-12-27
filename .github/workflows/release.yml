@@ -51,6 +51,7 @@ jobs:
             plugins/arxitect/.claude-plugin/plugin.json \
             .claude-plugin/marketplace.json \
             .cursor-plugin/plugin.json \
+            plugins/arxitect/.cursor-plugin/plugin.json \
             gemini-extension.json
           git commit -m "$(cat <<EOF
           Release Version: ${{ steps.release.outputs.new_version }}
