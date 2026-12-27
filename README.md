@@ -4,6 +4,7 @@
 [![Release](https://github.com/andonimichael/arxitect/actions/workflows/release.yml/badge.svg)](https://github.com/andonimichael/arxitect/actions/workflows/release.yml)
 ![Version](https://img.shields.io/github/v/release/andonimichael/arxitect)
 [![Anthropic Directory](https://img.shields.io/badge/Anthropic_Directory-listed-d97757)](https://claude.ai/plugins/id/9efeddf0-1520-4199-82a6-5bf4532fbbc8%40anthropic-plugin-directory)
+[![Grok Build Directory](https://img.shields.io/badge/Grok_Build_Directory-listed-d97757)](https://grok-build.directory/plugins/arxitect)
 
 Arxitect is an agentic coding plugin that enforces best-practice software design & architecture. It adds implementation agents and architecture reviewers to your client that enforce API Design, Object-Oriented Design, and Clean Architecture standards.
 
@@ -43,15 +44,15 @@ Install only one version. If you already have the other, uninstall it first.
 
 > **Tip:** To automatically [keep plugins up-to-date](https://code.claude.com/docs/en/discover-plugins#configure-auto-updates), open `/plugin`, go to **Marketplaces**, select `arxitect-marketplace`, and choose **Enable auto-update**. Claude Code will automatically refresh the marketplace and plugins at startup.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
-Clone the repository into Cursor's local plugin directory:
+Arxitect is listed in the [Grok Build Directory](https://grok-build.directory/plugins/arxitect). To install the full plugin, clone the repository into the local plugin directory, which still uses the `.cursor` name:
 
 ```bash
 git clone https://github.com/andonimichael/arxitect.git ~/.cursor/plugins/local/arxitect
 ```
 
-Then restart Cursor or run **Developer: Reload Window**.
+Then restart Grok Build or run **Developer: Reload Window**.
 
 ### Codex
 

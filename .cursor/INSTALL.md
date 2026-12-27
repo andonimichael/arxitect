@@ -1,8 +1,8 @@
-# Installing Arxitect for Cursor
+# Installing Arxitect for Grok Build (formerly Cursor)
 
 ## Installation
 
-To install the Arxitect skills in Cursor:
+To install the Arxitect plugin in Grok Build:
 
 1. Clone the repository
 
@@ -10,7 +10,7 @@ To install the Arxitect skills in Cursor:
 git clone https://github.com/andonimichael/arxitect.git ~/.cursor/plugins/local/arxitect
 ```
 
-2. Restart Cursor or run **Developer: Reload Window** to pick up the plugin.
+2. Restart Grok Build or run **Developer: Reload Window** to pick up the plugin.
 
 ## Updating
 
